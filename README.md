@@ -43,6 +43,14 @@ The close-ups use the same framing around the launch site. The original is enlar
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
 | ![Enlarged original crop of launch towers, roads, and shoreline](assets/examples/launch-original-detail.png) | ![Matching SeedVR2 crop showing finer detail around the towers and shoreline](assets/examples/launch-seedvr2-detail.png) |
 
+### Before and after with SeedVR2 on a painting
+
+A small oil painting, upscaled to 1,000 × 1,000 with SeedVR2. The blurry smears in the original become distinct brushstrokes, and the bristle texture on the chefs' coats is rebuilt rather than stretched. Select either image to open it at full size.
+
+| Original JPEG (299 × 299)                                                                                                                                       | SeedVR2 (1,000 × 1,000)                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [![Original oil painting of three chefs in tall white hats working at a counter](assets/examples/painting-original.jpg)](assets/examples/painting-original.jpg) | [![SeedVR2 upscale of the same painting with visible brushstrokes](assets/examples/painting-seedvr2-1000px.png)](assets/examples/painting-seedvr2-1000px.png) |
+
 ### Before and after with Anime 6B
 
 Anime 6B at 2× on a lightly compressed cartoon JPEG. Compare the outlines around the ears and the fine whisker lines. Select either image to open it at full size.
