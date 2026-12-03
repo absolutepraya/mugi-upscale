@@ -180,7 +180,7 @@ function siteFooter(content) {
     <div>
       <h2 class="footer-brand"><img src="/images/mugi-icon-192.webp" width="30" height="30" alt="">Mugi</h2>
       <p>A local AI image upscaler for Apple Silicon Macs, made by <a href="${author.url}">${escapeHtml(author.shortName)}</a>.</p>
-      <p>Source-available under the <a href="${site.license}">PolyForm Noncommercial License 1.0.0</a>. Free for noncommercial use.</p>
+      <p>Open source under the <a href="${site.license}">GNU AGPL 3.0</a>.</p>
     </div>
     <div>
       <h2>Links</h2>
@@ -355,7 +355,7 @@ ${faq.map((item) => `        <details><summary><h3>${escapeHtml(item.q)}</h3></s
   <section class="cta" aria-labelledby="cta-title">
     <div class="cta-bg"><img src="${image.after.small}" width="1280" height="714" alt="" loading="lazy" decoding="async"></div>
     <h2 id="cta-title">Give your images a <em>second life</em></h2>
-    <p>Your first upscale is a few minutes away. Free for personal use.</p>
+    <p>Your first upscale is a few minutes away. Free and open source.</p>
     <div class="actions">
       <a class="button primary" href="${site.download}">${icons.download}Download for Mac</a>
       <a class="button secondary" href="${site.repo}">${icons.github}View on GitHub</a>
@@ -399,7 +399,7 @@ export function renderMarkdown(content) {
     `- Download: ${site.download}`,
     `- Source code: ${site.repo}`,
     `- Requirements: ${site.requirements}`,
-    `- License: PolyForm Noncommercial License 1.0.0 (source-available, free for noncommercial use): ${site.license}`,
+    `- License: GNU AGPL 3.0 (open source): ${site.license}`,
     `- Made by: [${author.name}](${author.url})`,
     "",
     "## Examples",
@@ -448,7 +448,7 @@ export function renderLlmsTxt(content) {
     "",
     `> ${hero.summary}`,
     "",
-    `Mugi is a native macOS app (SwiftUI) with a Python engine. It runs ${models.map((m) => m.name).join(", ")} on the GPU through Metal. It needs ${site.requirements}. It is source-available under the PolyForm Noncommercial License 1.0.0, free for noncommercial use, and made by ${author.name}.`,
+    `Mugi is a native macOS app (SwiftUI) with a Python engine. It runs ${models.map((m) => m.name).join(", ")} on the GPU through Metal. It needs ${site.requirements}. It is open source under the GNU AGPL 3.0 and made by ${author.name}.`,
     "",
     "## Docs",
     "",

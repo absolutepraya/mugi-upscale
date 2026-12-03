@@ -952,7 +952,7 @@ private struct AboutSettings: View {
                 }
                 Link("Anime 6B (Real-ESRGAN)", destination: URL(string: "https://github.com/xinntao/Real-ESRGAN/blob/master/docs/anime_model.md")!)
                 Link("SeedVR2 (ByteDance Seed)", destination: URL(string: "https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler")!)
-                Text("The app and command line tool are under the PolyForm Noncommercial License 1.0.0.")
+                Text("The app and command line tool are open source under the GNU AGPL 3.0.")
                     .foregroundStyle(.secondary)
             }
             .font(.caption)

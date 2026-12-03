@@ -148,11 +148,12 @@ describe("copy rules", () => {
     }
   });
 
-  it("never calls Mugi open source", () => {
+  it("names the AGPL and no other license for Mugi", () => {
     for (const file of textFiles(out)) {
-      const text = readFileSync(file, "utf8").replace(/not open source/gi, "");
-      assert.doesNotMatch(text, /open[ -]source|\bMIT\b/i, file);
+      const text = readFileSync(file, "utf8");
+      assert.doesNotMatch(text, /\bMIT\b|PolyForm|noncommercial|source-available/i, file);
     }
+    assert.match(readFileSync(join(out, "index.html"), "utf8"), /GNU AGPL 3\.0/);
   });
 });
 
