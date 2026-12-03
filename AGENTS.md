@@ -27,6 +27,7 @@ Run everything from the repository root. The JS tooling is only for formatting a
 | Check the live production homepage           | `pnpm run site:smoke https://mugi.abhipraya.dev --production` |
 | Regenerate the homepage images               | `sh site/scripts/make-images.sh`                              |
 | Rebuild the homepage fonts                   | see `site/scripts/make-fonts.py`                              |
+| Rebuild the link preview image               | see `site/scripts/make-social-card.py`                        |
 
 Run `pnpm run check` before every commit. It must stay fast: no model loading, no image upscaling, no network.
 

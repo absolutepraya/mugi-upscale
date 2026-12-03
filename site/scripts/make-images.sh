@@ -31,9 +31,8 @@ done
 # App window, shown below the examples.
 webp "$ex/mugi-screenshot.png" 82 "$out/mugi-app-window-seedvr2-upscale.webp"
 
-# Social card, 1200 x 630. JPEG because some link previews do not read WebP.
-magick "$ex/mugi-screenshot-social.png" -resize 1200x630^ -gravity center -extent 1200x630 \
-  -quality 86 "$out/mugi-social-card.jpg"
+# The social card (mugi-social-card.jpg) is rendered from site/scripts/social-card.html by
+# make-social-card.py. Run it after this script, since it uses the hero images.
 
 # Before and after pairs. Each pair shares one size so the comparison slider lines up.
 # The originals are enlarged with plain bicubic resampling, the way a browser or viewer would.
