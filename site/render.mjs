@@ -120,13 +120,13 @@ function head(content, { title, description, path, robots }) {
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}">
 ${pageLinks}
-<link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/absans-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#fdf8f0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${escapeHtml(site.name)}">
 <meta property="og:locale" content="en_US">
@@ -162,7 +162,7 @@ function siteHeader(site) {
     <nav class="site" aria-label="Main">
       ${navLinks(site)}
     </nav>
-    <a class="button dark" href="${site.download}">Download</a>
+    <a class="button primary" href="${site.download}">Download</a>
     <details class="menu">
       <summary aria-label="Menu">${icons.menu}</summary>
       <nav class="menu-panel" aria-label="Main">
@@ -256,8 +256,8 @@ ${siteHeader(site)}
       <h1 id="title">${escapeHtml(hero.heading)} <em>${escapeHtml(hero.headingAccent)}</em></h1>
       <p class="summary">${escapeHtml(hero.summary)}</p>
       <div class="actions">
-        <a class="button dark" href="${site.download}">${icons.download}Download for Mac</a>
-        <a class="button light" href="${site.repo}">${icons.github}View on GitHub</a>
+        <a class="button primary" href="${site.download}">${icons.download}Download for Mac</a>
+        <a class="button secondary" href="${site.repo}">${icons.github}View on GitHub</a>
       </div>
       <p class="note">${escapeHtml(hero.note)}</p>
     </div>
@@ -276,14 +276,14 @@ ${models.map((m) => `          <li>${escapeHtml(m.name)}</li>`).join("\n")}
       <div class="section-head">
         <span class="kicker">See the difference</span>
         <h2 id="examples-title">Detail that was never there, <em>rebuilt</em></h2>
-        <p>Drag across each image. The left side is the original enlarged to the same size, the right side is Mugi's result.</p>
+        <p>Drag each image. Original on the left, Mugi on the right.</p>
       </div>
       <div class="examples">
 ${examples.map(exampleCard).join("\n")}
         <div class="card shot-card">
           <div class="card-text">
             <h3>One window, four models</h3>
-            <p>Add a photo, pick a model, and click Upscale. Compare two models side by side, inspect both at 1:1, and save the one you like.</p>
+            <p>Add a photo, pick a model, click Upscale. Compare, zoom in, keep the best.</p>
           </div>
           <img src="${hero.screenshot.src}" width="${hero.screenshot.width}" height="${hero.screenshot.height}" alt="${escapeHtml(hero.screenshot.alt)}" loading="lazy" decoding="async">
         </div>
@@ -296,7 +296,7 @@ ${examples.map(exampleCard).join("\n")}
       <div class="section-head">
         <span class="kicker">Models</span>
         <h2 id="models-title">Which model should I use?</h2>
-        <p>Use SeedVR2 for AI-generated photos and paintings. The other three are faster and stay closer to the source.</p>
+        <p>SeedVR2 for AI images. The other three are faster and more faithful.</p>
       </div>
       <div class="models">
 ${models
@@ -318,7 +318,7 @@ ${models
       <div class="section-head">
         <span class="kicker">Features</span>
         <h2 id="features-title">What Mugi does</h2>
-        <p>A native SwiftUI app with a Python engine underneath, built for upscaling one image at a time with care.</p>
+        <p>A native Mac app, built to upscale one image really well.</p>
       </div>
       <div class="features">
 ${features.map((f, i) => `        <div class="feature"><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${escapeHtml(f.title)}</h3><p>${escapeHtml(f.body)}</p></div>`).join("\n")}
@@ -331,12 +331,12 @@ ${features.map((f, i) => `        <div class="feature"><span class="num">${Strin
       <div class="section-head">
         <span class="kicker">Install</span>
         <h2 id="install-title">How to install Mugi</h2>
-        <p>${escapeHtml(site.requirements)}. The download includes DRCT-L, HAT-L, and Anime 6B.</p>
+        <p>${escapeHtml(site.requirements)}.</p>
       </div>
       <ol class="install">
 ${installSteps.map((step) => `        <li class="card">${escapeHtml(step)}</li>`).join("\n")}
       </ol>
-      <p class="after-steps">Prefer to build it yourself? The <a href="${site.repo}#from-source">README</a> covers building from source and the command line tool.</p>
+      <p class="after-steps">Rather build it yourself? See the <a href="${site.repo}#from-source">README</a>.</p>
     </div>
   </section>
 
@@ -355,10 +355,10 @@ ${faq.map((item) => `        <details><summary><h3>${escapeHtml(item.q)}</h3></s
   <section class="cta" aria-labelledby="cta-title">
     <div class="cta-bg"><img src="${image.after.small}" width="1280" height="714" alt="" loading="lazy" decoding="async"></div>
     <h2 id="cta-title">Give your images a <em>second life</em></h2>
-    <p>Download Mugi and upscale your first image in a few minutes. Free for personal use.</p>
+    <p>Your first upscale is a few minutes away. Free for personal use.</p>
     <div class="actions">
-      <a class="button light" href="${site.download}">${icons.download}Download for Mac</a>
-      <a class="button dark" href="${site.repo}">${icons.github}View on GitHub</a>
+      <a class="button primary" href="${site.download}">${icons.download}Download for Mac</a>
+      <a class="button secondary" href="${site.repo}">${icons.github}View on GitHub</a>
     </div>
   </section>
 </main>
@@ -380,7 +380,7 @@ ${siteHeader(content.site)}
   <div>
     <h1>This page does not exist</h1>
     <p>The link may be old or mistyped.</p>
-    <a class="button light" href="/">Go to the Mugi homepage</a>
+    <a class="button primary" href="/">Go to the Mugi homepage</a>
   </div>
 </main>
 <script src="/menu.js" defer></script>

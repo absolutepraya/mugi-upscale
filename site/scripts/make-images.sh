@@ -16,10 +16,13 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 # The full-width hero comparison, at two widths for srcset. Both images get the 4K result's
-# aspect ratio: the original is enlarged with bicubic resampling, the 4K result is scaled down.
+# aspect ratio. The before side starts from a 540p copy of the original (968 x 540), so the
+# difference reads at a glance; the page's caption says so. It is enlarged with bicubic
+# resampling, and the 4K result is scaled down.
+magick "$ex/launch-original.jpg" -filter Lanczos -resize x540 "$tmp/hero-540p.png"
 for w in 1280 2400; do
   h=$((w * 2143 / 3840))
-  magick "$ex/launch-original.jpg" -filter Catrom -resize "${w}x${h}!" "$tmp/hero-original.png"
+  magick "$tmp/hero-540p.png" -filter Catrom -resize "${w}x${h}!" "$tmp/hero-original.png"
   magick "$ex/launch-seedvr2-4k.webp" -filter Lanczos -resize "${w}x${h}!" "$tmp/hero-seedvr2.png"
   webp "$tmp/hero-original.png" 78 "$out/rocket-launch-original-$w.webp"
   webp "$tmp/hero-seedvr2.png" 78 "$out/rocket-launch-seedvr2-$w.webp"

@@ -35,19 +35,18 @@ export const hero = {
   headingAccent: "right on your Mac",
   // The answer-first summary. Search and AI engines quote this, so keep it factual and complete.
   summary:
-    "Mugi is an image upscaler for Apple Silicon Macs, free for personal use. It enlarges AI-generated images, photos, paintings, and anime to 4K or 8K with four models, SeedVR2, DRCT-L, HAT-L, and Anime 6B, that run on your Mac's GPU through Metal. Your images never leave your computer.",
-  note: "Needs macOS 14 or later on an Apple Silicon Mac.",
+    "Mugi upscales AI images and photos to 4K or 8K on Apple Silicon Macs. Four models, including SeedVR2, run on your Mac's GPU, so nothing leaves your computer. Free for personal use.",
+  note: "macOS 14 or later, Apple Silicon only.",
   // The full-width opening image: a before and after comparison of one AI-generated photo.
   image: {
     width: 2400,
     height: 1339,
-    caption:
-      "An AI-generated 1,376 × 768 launch photo, upscaled to 3,840 × 2,143 with SeedVR2. Drag to compare.",
+    caption: "Left: the photo at 540p. Right: SeedVR2 at 4K. Drag to compare.",
     before: {
       src: "/images/rocket-launch-original-2400.webp",
       small: "/images/rocket-launch-original-1280.webp",
-      label: "Original",
-      alt: "An AI-generated photo of a rocket trail over a coastal launch site, enlarged from 1,376 pixels wide and soft",
+      label: "Original, 540p",
+      alt: "An AI-generated photo of a rocket trail over a coastal launch site, enlarged from a 540p copy and soft",
     },
     after: {
       src: "/images/rocket-launch-seedvr2-2400.webp",
@@ -68,8 +67,7 @@ export const examples = [
   {
     id: "painting",
     title: "An oil painting, rebuilt with SeedVR2",
-    caption:
-      "A 299 × 299 JPEG upscaled to 1,000 × 1,000. Blurry smears become distinct brushstrokes, and the bristle texture on the coats is rebuilt rather than stretched.",
+    caption: "299 px to 1,000 px. Smears turn back into brushstrokes.",
     width: 1000,
     height: 1000,
     before: {
@@ -86,8 +84,7 @@ export const examples = [
   {
     id: "launch",
     title: "Fine detail in an AI-generated photo",
-    caption:
-      "A close-up of a 1,376 × 768 image upscaled to 3,840 × 2,143. Look at the launch towers, the roads, and the shoreline.",
+    caption: "A close-up of a 4K upscale. Watch the towers and roads.",
     width: 900,
     height: 480,
     before: {
@@ -104,8 +101,7 @@ export const examples = [
   {
     id: "cartoon",
     title: "Clean outlines in a cartoon with Anime 6B",
-    caption:
-      "A lightly compressed 256 × 256 cartoon upscaled 2× to 512 × 512. Compare the outlines around the ears and the fine whisker lines.",
+    caption: "256 px to 512 px. Outlines and whiskers stay crisp.",
     width: 512,
     height: 512,
     before: {
@@ -125,25 +121,25 @@ export const models = [
   {
     name: "SeedVR2",
     bestFor: "AI-generated photos and paintings",
-    how: "Generative diffusion upscaling that rebuilds realistic texture. It can add new detail and change fine shapes or color.",
-    setup: "One-click download in the app, about 4 GB",
+    how: "Rebuilds realistic texture. It may invent fine detail.",
+    setup: "One-click download, 4 GB",
   },
   {
     name: "DRCT-L",
     bestFor: "Clean graphics, logos, and fine hatch lines",
-    how: "Keeps shapes, colors, and lettering faithful to the source.",
+    how: "Keeps shapes, colors, and text faithful.",
     setup: "Included",
   },
   {
     name: "HAT-L",
     bestFor: "Soft or compressed photos",
-    how: "Reduces blocks and halos from compression while keeping detail.",
+    how: "Cleans up compression without losing detail.",
     setup: "Included",
   },
   {
     name: "Anime 6B",
     bestFor: "Anime and cartoons",
-    how: "Keeps outlines clean. Start near 2× for the best results.",
+    how: "Keeps outlines clean. Best near 2×.",
     setup: "Included",
   },
 ];
@@ -151,43 +147,43 @@ export const models = [
 export const features = [
   {
     title: "Runs entirely on your Mac",
-    body: "Every model runs on the GPU through Metal. Mugi never uploads your images, and it works offline once its models are installed.",
+    body: "Every model runs on your GPU. Nothing is uploaded, and it works offline.",
   },
   {
     title: "Four models, with guidance",
-    body: "Each model shows what it is best for and how it handles detail, texture, outlines, and compression, so you can pick before you run it.",
+    body: "Each model says what it's best at, so you can pick before you run it.",
   },
   {
     title: "Compare models side by side",
-    body: "Run any two models on the same image and compare them before you save one.",
+    body: "Run two models on one image and keep the better one.",
   },
   {
     title: "Inspect at 1:1",
-    body: "Pan and zoom the original and the result together at one image pixel per display pixel.",
+    body: "Pan and zoom the original and the result together, pixel for pixel.",
   },
   {
     title: "Up to 8K output",
-    body: "Size the result by scale, long edge, width, or height, up to 8,192 pixels. Mugi keeps the aspect ratio.",
+    body: "Set the size by scale, edge, width, or height, up to 8,192 px.",
   },
   {
     title: "The formats you use",
-    body: "Opens PNG, JPEG, WebP, and TIFF. Saves 8-bit sRGB PNG by default, or JPEG, TIFF, or HEIC, with color profiles and orientation handled.",
+    body: "Opens PNG, JPEG, WebP, and TIFF. Saves PNG, JPEG, TIFF, or HEIC.",
   },
   {
     title: "Auto-save",
-    body: "Optionally save every result to a folder you choose as soon as it is ready.",
+    body: "Save each result to a folder the moment it's done.",
   },
   {
     title: "Safe updates",
-    body: "Mugi checks for a new version at most once a day, verifies the download against its SHA-256 checksum, and only installs when you click Update.",
+    body: "Checks once a day, verifies every download, and waits for your click.",
   },
 ];
 
 export const installSteps = [
-  "Download the Apple Silicon DMG from the latest release on GitHub.",
-  "Open it and drag Mugi into your Applications folder.",
-  "Open Mugi. If macOS blocks it, follow the installation guide, because the app uses ad-hoc signing.",
-  "Add a photo, pick a model, and click Upscale. Click Download beside SeedVR2 the first time you want it.",
+  "Download the DMG from GitHub.",
+  "Drag Mugi into Applications.",
+  "Open it. If macOS blocks it, see the install guide.",
+  "Add a photo, pick a model, click Upscale.",
 ];
 
 // Shown on the page and published as FAQPage structured data, so both stay identical.
