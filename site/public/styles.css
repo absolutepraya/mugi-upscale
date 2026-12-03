@@ -318,6 +318,8 @@ details.menu[open] .cross {
   position: absolute;
   inset: 0;
   border-radius: 0;
+  /* Let the hero's sky blue show until the photo loads, so the white text stays readable. */
+  background: transparent;
 }
 .hero .compare img {
   object-position: 62% 100%;
