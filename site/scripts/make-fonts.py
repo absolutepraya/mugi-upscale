@@ -1,11 +1,14 @@
 # Rebuilds the web fonts in site/public/fonts. Both fonts are under the SIL Open Font License 1.1.
 #   Absans by Valerio Monopoli (Collletttivo): https://github.com/collletttivo/absans
 #     download fonts/Absans-Regular.otf
-#   Newsreader by Production Type: https://github.com/google/fonts/tree/main/ofl/newsreader
-#     download Newsreader[opsz,wght].ttf and Newsreader-Italic[opsz,wght].ttf
+#   Fraunces by Undercase Type: https://github.com/google/fonts/tree/main/ofl/fraunces
+#     download Fraunces[SOFT,WONK,opsz,wght].ttf and Fraunces-Italic[SOFT,WONK,opsz,wght].ttf
 # Put the three files in one folder, then run from the repository root:
 #   uv run --no-project --with fonttools --with brotli python site/scripts/make-fonts.py <folder>
-# Newsreader is fixed at its display size (opsz 72) and regular weight. Both are cut to Latin.
+# Add --display-only after the folder to rebuild Fraunces alone.
+# Fraunces is fixed at its softest shapes (SOFT 100), a display size (opsz 120), and regular
+# weight. The roman keeps its plain letters (WONK 0); the italic keeps its quirky ones (WONK 1).
+# Both fonts are cut to Latin.
 import sys
 from pathlib import Path
 
@@ -20,15 +23,18 @@ UNICODES = (
 source = Path(sys.argv[1])
 out = Path(__file__).resolve().parent.parent / "public" / "fonts"
 
-for name, target in [
-    ("Newsreader[opsz,wght].ttf", "newsreader-display.woff2"),
-    ("Newsreader-Italic[opsz,wght].ttf", "newsreader-display-italic.woff2"),
+for name, target, wonk in [
+    ("Fraunces[SOFT,WONK,opsz,wght].ttf", "fraunces-display.woff2", 0),
+    ("Fraunces-Italic[SOFT,WONK,opsz,wght].ttf", "fraunces-display-italic.woff2", 1),
 ]:
-    font = instancer.instantiateVariableFont(TTFont(source / name), {"wght": 400, "opsz": 72})
+    axes = {"wght": 400, "opsz": 120, "SOFT": 100, "WONK": wonk}
+    font = instancer.instantiateVariableFont(TTFont(source / name), axes)
     tmp = source / "display.ttf"
     font.save(tmp)
     subset.main([str(tmp), f"--unicodes={UNICODES}", "--flavor=woff2",
                  "--layout-features=kern,liga,calt,lnum", f"--output-file={out / target}"])
 
+if len(sys.argv) > 2 and sys.argv[2] == "--display-only":
+    sys.exit(0)
 subset.main([str(source / "Absans-Regular.otf"), f"--unicodes={UNICODES}", "--flavor=woff2",
              "--layout-features=*", f"--output-file={out / 'absans-regular.woff2'}"])

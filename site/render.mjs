@@ -120,13 +120,13 @@ function head(content, { title, description, path, robots }) {
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${robots}">
 ${pageLinks}
-<link rel="preload" href="/fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/absans-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#050608">
+<meta name="theme-color" content="#fdf8f0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${escapeHtml(site.name)}">
 <meta property="og:locale" content="en_US">
@@ -162,7 +162,7 @@ function siteHeader(site) {
     <nav class="site" aria-label="Main">
       ${navLinks(site)}
     </nav>
-    <a class="button dark" href="${site.download}">Download</a>
+    <a class="button primary" href="${site.download}">Download</a>
     <details class="menu">
       <summary aria-label="Menu">${icons.menu}</summary>
       <nav class="menu-panel" aria-label="Main">
@@ -256,8 +256,8 @@ ${siteHeader(site)}
       <h1 id="title">${escapeHtml(hero.heading)} <em>${escapeHtml(hero.headingAccent)}</em></h1>
       <p class="summary">${escapeHtml(hero.summary)}</p>
       <div class="actions">
-        <a class="button dark" href="${site.download}">${icons.download}Download for Mac</a>
-        <a class="button light" href="${site.repo}">${icons.github}View on GitHub</a>
+        <a class="button primary" href="${site.download}">${icons.download}Download for Mac</a>
+        <a class="button secondary" href="${site.repo}">${icons.github}View on GitHub</a>
       </div>
       <p class="note">${escapeHtml(hero.note)}</p>
     </div>
@@ -357,8 +357,8 @@ ${faq.map((item) => `        <details><summary><h3>${escapeHtml(item.q)}</h3></s
     <h2 id="cta-title">Give your images a <em>second life</em></h2>
     <p>Download Mugi and upscale your first image in a few minutes. Free for personal use.</p>
     <div class="actions">
-      <a class="button light" href="${site.download}">${icons.download}Download for Mac</a>
-      <a class="button dark" href="${site.repo}">${icons.github}View on GitHub</a>
+      <a class="button primary" href="${site.download}">${icons.download}Download for Mac</a>
+      <a class="button secondary" href="${site.repo}">${icons.github}View on GitHub</a>
     </div>
   </section>
 </main>
@@ -380,7 +380,7 @@ ${siteHeader(content.site)}
   <div>
     <h1>This page does not exist</h1>
     <p>The link may be old or mistyped.</p>
-    <a class="button light" href="/">Go to the Mugi homepage</a>
+    <a class="button primary" href="/">Go to the Mugi homepage</a>
   </div>
 </main>
 <script src="/menu.js" defer></script>
