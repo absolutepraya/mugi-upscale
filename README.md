@@ -15,7 +15,7 @@ Image generators often hand back soft, low-resolution pictures with smeared text
 ![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-arm64-555555?style=flat-square)
 ![Swift 6](https://img.shields.io/badge/Swift-6-f05138?style=flat-square&logo=swift&logoColor=white)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square&logo=python&logoColor=white)
-[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square)](LICENSE)
 
 [Preview](#preview) • [Features](#features) • [Install](#install) • [Use the app](#use-the-app) • [Command line](#command-line) • [Models](#models) • [Build a DMG](#build-a-dmg)
 
@@ -195,7 +195,7 @@ Anime 6B uses the [Real-ESRGAN anime checkpoint](https://github.com/xinntao/Real
 
 SeedVR2 uses the [upstream CLI integration](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler/tree/4490bd1f482e026674543386bb2a4d176da245b9) and the 3B Q8 model. Its weights are verified on download and cached in `~/Library/Caches/dev.abhipraya.local-upscaler/SeedVR2`.
 
-The application and CLI source are under the [PolyForm Noncommercial License 1.0.0](LICENSE). See [License](#license) below. The third-party models and the SeedVR2 runtime keep their own licenses.
+The application and CLI source are under the [GNU AGPL 3.0](LICENSE). See [License](#license) below. The third-party models and the SeedVR2 runtime keep their own licenses.
 
 ## Build a DMG
 
@@ -211,9 +211,9 @@ The [CI workflow](.github/workflows/ci.yml) runs the fast checks, then builds th
 
 ## License
 
-Mugi is **source-available**, not open source. It is under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Mugi is open source under the [GNU Affero General Public License 3.0](LICENSE) (AGPL-3.0-only).
 
-- **Allowed, free:** personal use, hobby projects, study, and research. You may fork it, change it, and share your version with other people, as long as you do not charge for it. Charities, schools, public research bodies, and government institutions may also use it.
-- **Needs a commercial license:** selling Mugi or a product built on it, running it as a paid service, or using it inside a for-profit company or organization, even only internally.
+- **Free for anyone:** use it, study it, change it, and share it, for personal or commercial work.
+- **Share your changes:** if you distribute Mugi or a version you changed, or let people use a changed version over a network, you must offer its full source under the same license.
 
-To ask about a commercial license, contact [Daffa Abhipraya](https://github.com/absolutepraya) on GitHub.
+To build Mugi into a closed-source product, contact [Daffa Abhipraya](https://github.com/absolutepraya) on GitHub about a separate license.

@@ -2,7 +2,7 @@
   "name": "mugi-upscale",
   "private": true,
   "description": "Development tooling for Mugi. The app itself is Swift and Python.",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "AGPL-3.0-only",
   "scripts": {
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",

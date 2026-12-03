@@ -7,7 +7,7 @@ export const site = {
   name: "Mugi",
   title: "Mugi: Local AI Image Upscaler for Apple Silicon Macs",
   description:
-    "Upscale AI-generated images and photos to 4K or 8K on your Mac. Mugi runs SeedVR2, DRCT-L, HAT-L, and Anime 6B locally through Metal. Free for personal use.",
+    "Upscale AI-generated images and photos to 4K or 8K on your Mac. Mugi runs SeedVR2, DRCT-L, HAT-L, and Anime 6B locally through Metal. Free and open source.",
   repo: "https://github.com/absolutepraya/mugi-upscale",
   download: "https://github.com/absolutepraya/mugi-upscale/releases/latest",
   installGuide: "https://github.com/absolutepraya/mugi-upscale/blob/main/packaging/INSTALL.md",
@@ -35,7 +35,7 @@ export const hero = {
   headingAccent: "right on your Mac",
   // The answer-first summary. Search and AI engines quote this, so keep it factual and complete.
   summary:
-    "Mugi upscales AI images and photos to 4K or 8K on Apple Silicon Macs. Four models, including SeedVR2, run on your Mac's GPU, so nothing leaves your computer. Free for personal use.",
+    "Mugi upscales AI images and photos to 4K or 8K on Apple Silicon Macs. Four models, including SeedVR2, run on your Mac's GPU, so nothing leaves your computer. Free and open source.",
   note: "macOS 14 or later, Apple Silicon only.",
   // The full-width opening image: a before and after comparison of one AI-generated photo.
   image: {
@@ -190,7 +190,7 @@ export const installSteps = [
 export const faq = [
   {
     q: "Is Mugi free?",
-    a: "Yes, for personal use, hobby projects, study, and research, and for charities, schools, and public institutions. Mugi is source-available under the PolyForm Noncommercial License 1.0.0. It is not open source: selling it, running it as a paid service, or using it inside a for-profit company needs a commercial license from the author.",
+    a: "Yes, for anyone, including commercial work. Mugi is open source under the GNU AGPL 3.0. If you share a changed version, or run one as a service, you must publish its source under the same license.",
   },
   {
     q: "Does Mugi upload my images?",
