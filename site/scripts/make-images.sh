@@ -15,7 +15,17 @@ webp() {
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# App window, shown in the hero.
+# The full-width hero comparison, at two widths for srcset. Both images get the 4K result's
+# aspect ratio: the original is enlarged with bicubic resampling, the 4K result is scaled down.
+for w in 1280 2400; do
+  h=$((w * 2143 / 3840))
+  magick "$ex/launch-original.jpg" -filter Catrom -resize "${w}x${h}!" "$tmp/hero-original.png"
+  magick "$ex/launch-seedvr2-4k.webp" -filter Lanczos -resize "${w}x${h}!" "$tmp/hero-seedvr2.png"
+  webp "$tmp/hero-original.png" 78 "$out/rocket-launch-original-$w.webp"
+  webp "$tmp/hero-seedvr2.png" 78 "$out/rocket-launch-seedvr2-$w.webp"
+done
+
+# App window, shown below the examples.
 webp "$ex/mugi-screenshot.png" 82 "$out/mugi-app-window-seedvr2-upscale.webp"
 
 # Social card, 1200 x 630. JPEG because some link previews do not read WebP.

@@ -30,12 +30,33 @@ export const author = {
 };
 
 export const hero = {
-  eyebrow: "Mugi for macOS",
-  heading: "Upscale AI images to 4K, right on your Mac",
+  badge: { text: "Private by design: nothing leaves your Mac", href: "#faq" },
+  // The heading reads as one line of text; the accent part is set in italics.
+  heading: "Upscale AI images to 4K,",
+  headingAccent: "right on your Mac",
   // The answer-first summary. Search and AI engines quote this, so keep it factual and complete.
   summary:
     "Mugi is an image upscaler for Apple Silicon Macs, free for personal use. It enlarges AI-generated images, photos, paintings, and anime to 4K or 8K with four models, SeedVR2, DRCT-L, HAT-L, and Anime 6B, that run on your Mac's GPU through Metal. Your images never leave your computer.",
   note: "Needs macOS 14 or later on an Apple Silicon Mac.",
+  // The full-width opening image: a before and after comparison of one AI-generated photo.
+  image: {
+    width: 2400,
+    height: 1339,
+    caption:
+      "An AI-generated 1,376 × 768 launch photo, upscaled to 3,840 × 2,143 with SeedVR2. Drag to compare.",
+    before: {
+      src: "/images/rocket-launch-original-2400.webp",
+      small: "/images/rocket-launch-original-1280.webp",
+      label: "Original",
+      alt: "An AI-generated photo of a rocket trail over a coastal launch site, enlarged from 1,376 pixels wide and soft",
+    },
+    after: {
+      src: "/images/rocket-launch-seedvr2-2400.webp",
+      small: "/images/rocket-launch-seedvr2-1280.webp",
+      label: "Mugi, SeedVR2",
+      alt: "The same launch photo upscaled to 4K by SeedVR2, with sharp towers, roads, and shoreline",
+    },
+  },
   screenshot: {
     src: "/images/mugi-app-window-seedvr2-upscale.webp",
     width: 1674,

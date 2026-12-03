@@ -12,8 +12,8 @@
   "assets": {
     "binding": "ASSETS",
     "directory": "./dist",
-    // The Worker adds Markdown negotiation and noindex on previews. Images skip it.
-    "run_worker_first": ["/*", "!/images/*"],
+    // The Worker adds Markdown negotiation and noindex on previews. Images and fonts skip it.
+    "run_worker_first": ["/*", "!/images/*", "!/fonts/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },
