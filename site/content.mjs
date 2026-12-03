@@ -42,12 +42,12 @@ export const hero = {
     width: 2400,
     height: 1339,
     caption:
-      "An AI-generated 1,376 × 768 launch photo, upscaled to 3,840 × 2,143 with SeedVR2. Drag to compare.",
+      "Left, an AI-generated launch photo at 540p, enlarged. Right, SeedVR2's 3,840 × 2,143 upscale of the 1,376 × 768 original. Drag to compare.",
     before: {
       src: "/images/rocket-launch-original-2400.webp",
       small: "/images/rocket-launch-original-1280.webp",
-      label: "Original",
-      alt: "An AI-generated photo of a rocket trail over a coastal launch site, enlarged from 1,376 pixels wide and soft",
+      label: "Original, 540p",
+      alt: "An AI-generated photo of a rocket trail over a coastal launch site, enlarged from a 540p copy and soft",
     },
     after: {
       src: "/images/rocket-launch-seedvr2-2400.webp",
