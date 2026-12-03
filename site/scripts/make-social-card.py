@@ -1,8 +1,9 @@
 # Renders site/scripts/social-card.html to site/public/images/mugi-social-card.jpg (1200 x 630),
 # the image link previews show. Run it after the card, the hero images, or the fonts change.
 # Needs Playwright's headless Chromium. Install it once, then run from the repository root:
-#   uv run --no-project --with playwright python -m playwright install chromium-headless-shell
-#   uv run --no-project --with playwright --with pillow python site/scripts/make-social-card.py
+#   uv run --no-project --with playwright==1.65.3 python -m playwright install chromium-headless-shell
+#   uv run --no-project --with playwright==1.65.3 --with pillow==13.0.0 python site/scripts/make-social-card.py
+# The versions are pinned here rather than in pyproject.toml, which holds only the app's engine.
 import functools
 import http.server
 import io
