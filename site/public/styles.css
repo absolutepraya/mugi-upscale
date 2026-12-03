@@ -312,7 +312,8 @@ details.menu[open] .cross {
   min-height: max(820px, 100svh);
   overflow: hidden;
   color: #fff;
-  background: #6f97c0;
+  /* A deep sky blue under the photo, so white text passes contrast even before it loads. */
+  background: #3a6590;
 }
 .hero .compare {
   position: absolute;
