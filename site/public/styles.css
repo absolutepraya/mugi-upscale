@@ -301,34 +301,15 @@ details.menu[open] .cross {
 .hero-copy {
   position: relative;
   z-index: 3;
-  padding: 128px 20px 220px;
+  padding: 168px 20px 220px;
   text-align: center;
   pointer-events: none;
 }
 .hero-copy a {
   pointer-events: auto;
 }
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 7px 16px;
-  font-size: 0.86rem;
-  color: #fff;
-  text-decoration: none;
-  background: rgba(10, 24, 40, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-.badge svg {
-  width: 14px;
-  height: 14px;
-}
 .hero h1 {
-  margin: 24px auto 0;
+  margin: 0 auto;
   max-width: 13em;
   font-family: var(--serif);
   font-size: clamp(2.7rem, 5.8vw, 5.4rem);
@@ -396,7 +377,7 @@ details.menu[open] .cross {
     min-height: 860px;
   }
   .hero-copy {
-    padding-top: 108px;
+    padding-top: 128px;
   }
   .hero .compare img {
     object-position: 74% 100%;
@@ -433,9 +414,6 @@ details.menu[open] .cross {
   .hero .actions .button {
     flex: 1 1 100%;
     justify-content: center;
-  }
-  .badge {
-    font-size: 0.82rem;
   }
   .hero .hero-compare .divider {
     -webkit-mask-image: linear-gradient(to bottom, transparent 72%, #000 79%);
@@ -510,8 +488,8 @@ details.menu[open] .cross {
 }
 .hero .compare .divider {
   /* The sky looks the same in both images, so the line fades in where the detail starts. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 62%, #000 74%);
-  mask-image: linear-gradient(to bottom, transparent 62%, #000 74%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 68%, #000 77%);
+  mask-image: linear-gradient(to bottom, transparent 68%, #000 77%);
 }
 .tag {
   position: absolute;
