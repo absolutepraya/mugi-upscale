@@ -2,7 +2,10 @@
 // arrow keys, Page Up, Page Down, Home and End. Without this script each one stays split at 50%.
 for (const compare of document.querySelectorAll("[data-compare]")) {
   const handle = compare.querySelector(".handle");
-  let dragging = false;
+  // "idle", "pending" (a finger is down but has not shown a direction yet) or "dragging".
+  let state = "idle";
+  let startX = 0;
+  let startY = 0;
 
   const set = (percent) => {
     const value = Math.round(Math.min(100, Math.max(0, percent)) * 10) / 10;
@@ -20,19 +23,36 @@ for (const compare of document.querySelectorAll("[data-compare]")) {
   // The hero is taller than the copy over it, so the region around the text can still be dragged.
   const container = compare.closest(".hero") ?? compare;
   container.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 || event.target.closest("a, button, summary")) return;
-    dragging = true;
-    container.setPointerCapture(event.pointerId);
-    fromPointer(event);
+    if (!event.isPrimary || event.button !== 0 || event.target.closest("a, button, summary"))
+      return;
+    startX = event.clientX;
+    startY = event.clientY;
+    if (event.pointerType === "mouse") {
+      state = "dragging";
+      container.setPointerCapture(event.pointerId);
+      fromPointer(event);
+    } else {
+      // A touch may be the start of a scroll. CSS lets the browser take vertical swipes
+      // (touch-action: pan-y), so only a sideways move or a tap moves the divider.
+      state = "pending";
+    }
   });
   container.addEventListener("pointermove", (event) => {
-    if (dragging) fromPointer(event);
+    if (state === "pending") {
+      const dx = Math.abs(event.clientX - startX);
+      const dy = Math.abs(event.clientY - startY);
+      if (dx > 6 && dx > dy) state = "dragging";
+    }
+    if (state === "dragging") fromPointer(event);
   });
-  const stop = () => {
-    dragging = false;
-  };
-  container.addEventListener("pointerup", stop);
-  container.addEventListener("pointercancel", stop);
+  container.addEventListener("pointerup", (event) => {
+    // A tap without movement jumps the divider to where the finger lifted.
+    if (state === "pending") fromPointer(event);
+    state = "idle";
+  });
+  container.addEventListener("pointercancel", () => {
+    state = "idle";
+  });
 
   handle.addEventListener("keydown", (event) => {
     const steps = {

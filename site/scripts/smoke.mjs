@@ -69,6 +69,7 @@ for (const [path, type] of [
   ["/index.md", "text/markdown"],
   ["/images/mugi-social-card.jpg", "image/jpeg"],
   ["/compare.js", "javascript"],
+  ["/menu.js", "javascript"],
 ]) {
   const response = await get(path);
   check(

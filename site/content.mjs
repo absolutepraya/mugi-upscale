@@ -30,7 +30,7 @@ export const author = {
 };
 
 export const hero = {
-  badge: { text: "Private by design: nothing leaves your Mac", href: "#faq" },
+  badge: { text: "Private: nothing leaves your Mac", href: "#faq" },
   // The heading reads as one line of text; the accent part is set in italics.
   heading: "Upscale AI images to 4K,",
   headingAccent: "right on your Mac",

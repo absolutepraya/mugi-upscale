@@ -105,6 +105,7 @@ const icons = {
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9zM19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg>',
   arrow:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 8h16M4 16h16"/><path class="cross" d="m6 6 12 12M18 6 6 18"/></svg>',
   drag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>',
 };
 
@@ -146,20 +147,32 @@ ${pageLinks}
 <meta name="twitter:image" content="${image}">`;
 }
 
-function siteHeader(site) {
-  return `<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Mugi home"><img src="/images/mugi-icon-192.webp" width="34" height="34" alt="">Mugi</a>
-    <nav class="site" aria-label="Main">
-      <ul>
+function navLinks(site) {
+  return `<ul>
         <li><a href="/#examples">Examples</a></li>
         <li><a href="/#models">Models</a></li>
         <li><a href="/#install">Install</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="${site.repo}">GitHub</a></li>
-      </ul>
+      </ul>`;
+}
+
+// On narrow screens the links move into a menu. It is a <details>, so it opens without JavaScript;
+// menu.js only closes it after a choice. Only one of the two navs is ever displayed.
+function siteHeader(site) {
+  return `<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Mugi home"><img src="/images/mugi-icon-192.webp" width="34" height="34" alt="">Mugi</a>
+    <nav class="site" aria-label="Main">
+      ${navLinks(site)}
     </nav>
     <a class="button dark" href="${site.download}">Download</a>
+    <details class="menu">
+      <summary aria-label="Menu">${icons.menu}</summary>
+      <nav class="menu-panel" aria-label="Main">
+        ${navLinks(site)}
+      </nav>
+    </details>
   </div>
 </header>`;
 }
@@ -235,6 +248,7 @@ ${head(content, { title: site.title, description: site.description, path: "/", r
 <link rel="preload" as="image" href="${image.after.src}" imagesrcset="${image.after.small} 1280w, ${image.after.src} ${image.width}w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">${jsonForScript(structuredData(content))}</script>
 <script src="/compare.js" defer></script>
+<script src="/menu.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -374,6 +388,7 @@ ${siteHeader(content.site)}
     <a class="button light" href="/">Go to the Mugi homepage</a>
   </div>
 </main>
+<script src="/menu.js" defer></script>
 </body>
 </html>
 `;
