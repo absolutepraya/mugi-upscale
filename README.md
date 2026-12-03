@@ -8,7 +8,7 @@
 
 Image generators often hand back soft, low-resolution pictures with smeared texture. Mugi enlarges them to 4K, 8K, or a custom size and rebuilds the fine detail, entirely on your Apple Silicon Mac. It works on ordinary photos too.
 
-**[Download Mugi for Apple Silicon](https://github.com/absolutepraya/mugi-upscale/releases/latest)**
+**[Download Mugi for Apple Silicon](https://github.com/absolutepraya/mugi-upscale/releases/latest)** or visit **[mugi.abhipraya.dev](https://mugi.abhipraya.dev)**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/absolutepraya/mugi-upscale/ci.yml?style=flat-square&label=CI)](https://github.com/absolutepraya/mugi-upscale/actions)
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?style=flat-square&logo=apple&logoColor=white)
@@ -175,6 +175,8 @@ pnpm run test:manual  # real upscale of a tiny image with a model; local only, n
 ```
 
 CI runs the same checks, then builds both app variants. The manual test needs the environment and weights from `./setup.sh`. Set `MODEL=hat`, `MODEL=seedvr2`, or `MODEL=anime` to try another model. New worktrees created in T3 Code set themselves up through [`t3.json`](t3.json). See [`AGENTS.md`](AGENTS.md) for the project conventions that contributors and coding agents follow.
+
+The homepage at [mugi.abhipraya.dev](https://mugi.abhipraya.dev) is built from [`site/`](site/). Run `pnpm run site:dev` to preview it locally. Pull requests that change it get a preview link, and merging to `main` deploys it.
 
 ## How it works
 
