@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // The homepage at https://mugi.abhipraya.dev. CI deploys it, see .github/workflows/site.yml.
+  "name": "mugi-site",
+  "compatibility_date": "2026-12-03",
+  "main": "worker/index.mjs",
+  "routes": [{ "pattern": "mugi.abhipraya.dev", "custom_domain": true }],
+  // Production answers only on the custom domain. Previews get workers.dev URLs, which Cloudflare
+  // marks noindex, and the Worker adds noindex too.
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    // The Worker adds Markdown negotiation and noindex on previews. Images and fonts skip it.
+    "run_worker_first": ["/*", "!/images/*", "!/fonts/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "observability": { "enabled": true },
+  // Pull request previews share this configuration. The site has no bindings to isolate.
+  "previews": {},
+}

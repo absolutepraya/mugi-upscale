@@ -1,26 +1,32 @@
 # Mugi
 
-Local upscaler for AI-generated images and photos on Apple Silicon. A SwiftUI app (`macOS/`) drives a Python engine (`upscale.py`, `seedvr2.py`) that runs DRCT-L, HAT-L, SeedVR2, or Anime 6B through Metal. See `README.md` for what the app does and how to use it.
+Local upscaler for AI-generated images and photos on Apple Silicon. A SwiftUI app (`macOS/`) drives a Python engine (`upscale.py`, `seedvr2.py`) that runs DRCT-L, HAT-L, SeedVR2, or Anime 6B through Metal. See `README.md` for what the app does and how to use it. The homepage at https://mugi.abhipraya.dev lives in `site/` (see Homepage below).
 
 ## Commands
 
 Run everything from the repository root. The JS tooling is only for formatting and linting; the app itself has no Node code.
 
-| Task                                         | Command                          |
-| -------------------------------------------- | -------------------------------- |
-| Install dev tooling                          | `pnpm install --frozen-lockfile` |
-| All fast checks (what CI runs)               | `pnpm run check`                 |
-| Format all files                             | `pnpm run fmt`                   |
-| Check formatting only                        | `pnpm run fmt:check`             |
-| Lint                                         | `pnpm run lint`                  |
-| Unit tests                                   | `pnpm run test`                  |
-| Script syntax checks                         | `pnpm run check:syntax`          |
-| `uv.lock` matches `pyproject.toml`           | `pnpm run check:lock`            |
-| Shellcheck (needs `brew install shellcheck`) | `pnpm run lint:shell`            |
-| Real upscale smoke test (manual only)        | `pnpm run test:manual`           |
-| Build the dev app ("Mugi Dev")               | `./build-app.sh`                 |
-| Build the production app ("Mugi")            | `./build-app.sh --release`       |
-| First-time setup of Python env, weights      | `./setup.sh`                     |
+| Task                                         | Command                                                       |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| Install dev tooling                          | `pnpm install --frozen-lockfile`                              |
+| All fast checks (what CI runs)               | `pnpm run check`                                              |
+| Format all files                             | `pnpm run fmt`                                                |
+| Check formatting only                        | `pnpm run fmt:check`                                          |
+| Lint                                         | `pnpm run lint`                                               |
+| Unit tests                                   | `pnpm run test`                                               |
+| Script syntax checks                         | `pnpm run check:syntax`                                       |
+| `uv.lock` matches `pyproject.toml`           | `pnpm run check:lock`                                         |
+| Shellcheck (needs `brew install shellcheck`) | `pnpm run lint:shell`                                         |
+| Real upscale smoke test (manual only)        | `pnpm run test:manual`                                        |
+| Build the dev app ("Mugi Dev")               | `./build-app.sh`                                              |
+| Build the production app ("Mugi")            | `./build-app.sh --release`                                    |
+| First-time setup of Python env, weights      | `./setup.sh`                                                  |
+| Build the homepage into `site/dist`          | `pnpm run site:build`                                         |
+| Run the homepage locally with its Worker     | `pnpm run site:dev`                                           |
+| Check a deployed homepage                    | `pnpm run site:smoke <url>`                                   |
+| Check the live production homepage           | `pnpm run site:smoke https://mugi.abhipraya.dev --production` |
+| Regenerate the homepage images               | `sh site/scripts/make-images.sh`                              |
+| Rebuild the homepage fonts                   | see `site/scripts/make-fonts.py`                              |
 
 Run `pnpm run check` before every commit. It must stay fast: no model loading, no image upscaling, no network.
 
@@ -32,6 +38,7 @@ Run `pnpm run check` before every commit. It must stay fast: no model loading, n
 - **`lint-test`** (Ubuntu): `pnpm run check` and `pnpm run lint:shell`. It gates the next job.
 - **`check`** (macOS): `./build-app.sh` and `./build-app.sh --release`, then verifies both signatures.
 - Both must pass before merging. Merge PRs with a merge commit, as the history does.
+- `.github/workflows/site.yml` builds, tests, and deploys the homepage. On pull requests and pushes to `main`, it runs only when `site/`, `package.json`, `pnpm-lock.yaml`, or the workflow changes. Pull requests from this repository get a Workers Preview named `pr-<number>` on `workers.dev`, smoke-tested and linked in a PR comment. Previews are not deleted: Cloudflare removes the least recently deployed one when the Worker reaches 100. Pushes to `main` deploy production through the `mugi-site` environment and smoke-test https://mugi.abhipraya.dev. Running the workflow by hand (`workflow_dispatch`) on `main` also deploys production, even when nothing in `site/` changed. Fork PRs are built and tested without secrets.
 - Dependabot (`.github/dependabot.yml`) opens weekly PRs for GitHub Actions, npm, and uv. Actions are pinned by SHA and tools by exact version, so these PRs are how they stay current.
 
 ## Rules
@@ -83,6 +90,20 @@ The workflow fails if `v<version>` already exists. To redo a release, delete bot
 
 The code is under the PolyForm Noncommercial License 1.0.0 (`LICENSE`). It is source-available, not open source: never call it "open source" or "MIT", and never add MIT or other permissive headers or badges. Commercial and internal business use needs a separate commercial license from the owner. Keep third-party licenses and credits intact. DRCT-L and HAT-L are CC BY 4.0. See the upstream licensing for SeedVR2 and the Real-ESRGAN license in `packaging/`.
 
+## Homepage
+
+- `site/` is a static page on Cloudflare Workers Static Assets: Worker `mugi-site`, custom domain `mugi.abhipraya.dev` (zone `abhipraya.dev`), configured in `site/wrangler.jsonc`. It uses Wrangler, pinned in `package.json`, not the `cf` CLI.
+- All copy lives in `site/content.mjs`. `site/build.mjs` renders it into `index.html`, `index.md` (the page as Markdown), `llms.txt`, `robots.txt`, `sitemap.xml`, and `404.html`, so the page, its JSON-LD, and the agent copies always agree. Never hand-edit `site/dist/`.
+- The look lives in `site/public/styles.css`: body text in Absans, headings in Newsreader, both self-hosted from `site/public/fonts/` under the SIL Open Font License, with their license files beside them. The opening image is a full-width before and after comparison of the launch photo; `site/public/compare.js` drives every comparison (a vertical swipe still scrolls the page on touch screens), and the page still works without it. Below 820 px the nav moves into a `<details>` menu that `site/public/menu.js` closes after a choice. Check changes at phone widths (320 to 430 px) as well as on desktop.
+- The Worker (`site/worker/`) answers `Accept: text/markdown` on `/` with `index.md`, and adds `X-Robots-Tag: noindex` on every host except production, so previews stay out of search.
+- The JSON-LD links the app to the author entity `https://abhipraya.dev/#person`, the same `@id` the portfolio uses. Keep it.
+- SEO and AEO rules, enforced by `site/test/site.test.mjs`: one `h1`, the answer-first summary right under it, structured data that matches visible text (the FAQ word for word), alt text and dimensions on every image, no em dashes or middle dots, and never "open source" or "MIT".
+- Keep each fact in step with `README.md`: when features, models, requirements, or the license change, update `site/content.mjs` in the same PR.
+- CI uses the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token is used only by this repo and named "GitHub Actions: mugi-upscale site". It has the Workers Editor role on the account plus Workers Routes Write and Zone Read on `abhipraya.dev`. Editor can deploy and create previews, but cannot create or delete Workers or delete previews. Never reuse a local token in CI.
+- Previews only get URLs because the Worker has `preview_urls: true` and already has a production deployment. A Worker with no production deployment serves no preview URLs.
+- `site:smoke` expects `X-Robots-Tag: noindex` unless you pass `--production`, which instead checks that the page can be indexed. Use `--production` only for https://mugi.abhipraya.dev.
+- Preview URLs on `workers.dev` are public. They carry `noindex`, but do not put anything private on the site.
+
 ## Docs
 
-Keep the docs in step with the code in the same PR. When the app's UI or the CLI options change, update `README.md` (the "Use the app" steps, the Settings list, and the CLI table). When a command, CI job, build identity, or release step changes, update this file. `CLAUDE.md` is a symlink to `AGENTS.md`; edit `AGENTS.md`.
+Keep the docs in step with the code in the same PR. When the app's UI or the CLI options change, update `README.md` (the "Use the app" steps, the Settings list, and the CLI table). When a command, CI job, build identity, or release step changes, update this file. When anything the homepage states changes, update `site/content.mjs`. `CLAUDE.md` is a symlink to `AGENTS.md`; edit `AGENTS.md`.

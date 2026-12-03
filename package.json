@@ -8,15 +8,25 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint --deny-warnings --no-error-on-unmatched-pattern",
     "check:syntax": "sh -n build-app.sh && sh -n setup.sh && sh -n scripts/smoke-upscale.sh && bash -n packaging/build-dmg.sh && python3 -m py_compile upscale.py seedvr2.py",
-    "test": "uv run --no-project --with pillow==13.0.0 python -m unittest discover -s tests -v",
+    "test": "uv run --no-project --with pillow==13.0.0 python -m unittest discover -s tests -v && node --test site/test/*.test.mjs",
     "check": "pnpm run fmt:check && pnpm run lint && pnpm run check:syntax && pnpm run check:lock && pnpm run test",
     "test:manual": "./scripts/smoke-upscale.sh",
     "check:lock": "uv lock --check",
-    "lint:shell": "shellcheck -s sh build-app.sh setup.sh scripts/smoke-upscale.sh macOS/icon/make-icns.sh && shellcheck -s bash packaging/build-dmg.sh"
+    "lint:shell": "shellcheck -s sh build-app.sh setup.sh scripts/smoke-upscale.sh macOS/icon/make-icns.sh site/scripts/make-images.sh && shellcheck -s bash packaging/build-dmg.sh",
+    "site:build": "node site/build.mjs",
+    "site:dev": "node site/build.mjs && wrangler dev --config site/wrangler.jsonc",
+    "site:smoke": "node site/scripts/smoke.mjs"
   },
   "devDependencies": {
     "oxfmt": "0.80.0",
-    "oxlint": "1.95.0"
+    "oxlint": "1.95.0",
+    "wrangler": "4.170.0"
   },
-  "packageManager": "pnpm@10.30.3"
+  "packageManager": "pnpm@10.30.3",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
 }
