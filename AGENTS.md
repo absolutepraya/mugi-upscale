@@ -6,25 +6,26 @@ Local upscaler for AI-generated images and photos on Apple Silicon. A SwiftUI ap
 
 Run everything from the repository root. The JS tooling is only for formatting and linting; the app itself has no Node code.
 
-| Task                                         | Command                          |
-| -------------------------------------------- | -------------------------------- |
-| Install dev tooling                          | `pnpm install --frozen-lockfile` |
-| All fast checks (what CI runs)               | `pnpm run check`                 |
-| Format all files                             | `pnpm run fmt`                   |
-| Check formatting only                        | `pnpm run fmt:check`             |
-| Lint                                         | `pnpm run lint`                  |
-| Unit tests                                   | `pnpm run test`                  |
-| Script syntax checks                         | `pnpm run check:syntax`          |
-| `uv.lock` matches `pyproject.toml`           | `pnpm run check:lock`            |
-| Shellcheck (needs `brew install shellcheck`) | `pnpm run lint:shell`            |
-| Real upscale smoke test (manual only)        | `pnpm run test:manual`           |
-| Build the dev app ("Mugi Dev")               | `./build-app.sh`                 |
-| Build the production app ("Mugi")            | `./build-app.sh --release`       |
-| First-time setup of Python env, weights      | `./setup.sh`                     |
-| Build the homepage into `site/dist`          | `pnpm run site:build`            |
-| Run the homepage locally with its Worker     | `pnpm run site:dev`              |
-| Check a deployed homepage                    | `pnpm run site:smoke <url>`      |
-| Regenerate the homepage images               | `sh site/scripts/make-images.sh` |
+| Task                                         | Command                                                       |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| Install dev tooling                          | `pnpm install --frozen-lockfile`                              |
+| All fast checks (what CI runs)               | `pnpm run check`                                              |
+| Format all files                             | `pnpm run fmt`                                                |
+| Check formatting only                        | `pnpm run fmt:check`                                          |
+| Lint                                         | `pnpm run lint`                                               |
+| Unit tests                                   | `pnpm run test`                                               |
+| Script syntax checks                         | `pnpm run check:syntax`                                       |
+| `uv.lock` matches `pyproject.toml`           | `pnpm run check:lock`                                         |
+| Shellcheck (needs `brew install shellcheck`) | `pnpm run lint:shell`                                         |
+| Real upscale smoke test (manual only)        | `pnpm run test:manual`                                        |
+| Build the dev app ("Mugi Dev")               | `./build-app.sh`                                              |
+| Build the production app ("Mugi")            | `./build-app.sh --release`                                    |
+| First-time setup of Python env, weights      | `./setup.sh`                                                  |
+| Build the homepage into `site/dist`          | `pnpm run site:build`                                         |
+| Run the homepage locally with its Worker     | `pnpm run site:dev`                                           |
+| Check a deployed homepage                    | `pnpm run site:smoke <url>`                                   |
+| Check the live production homepage           | `pnpm run site:smoke https://mugi.abhipraya.dev --production` |
+| Regenerate the homepage images               | `sh site/scripts/make-images.sh`                              |
 
 Run `pnpm run check` before every commit. It must stay fast: no model loading, no image upscaling, no network.
 
@@ -98,6 +99,7 @@ The code is under the PolyForm Noncommercial License 1.0.0 (`LICENSE`). It is so
 - Keep each fact in step with `README.md`: when features, models, requirements, or the license change, update `site/content.mjs` in the same PR.
 - CI uses the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The token is used only by this repo and named "GitHub Actions: mugi-upscale site". It has the Workers Editor role on the account plus Workers Routes Write and Zone Read on `abhipraya.dev`. Editor can deploy and create previews, but cannot create or delete Workers or delete previews. Never reuse a local token in CI.
 - Previews only get URLs because the Worker has `preview_urls: true` and already has a production deployment. A Worker with no production deployment serves no preview URLs.
+- `site:smoke` expects `X-Robots-Tag: noindex` unless you pass `--production`, which instead checks that the page can be indexed. Use `--production` only for https://mugi.abhipraya.dev.
 - Preview URLs on `workers.dev` are public. They carry `noindex`, but do not put anything private on the site.
 
 ## Docs
